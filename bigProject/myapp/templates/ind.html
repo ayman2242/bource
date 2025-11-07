@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معلومات حول المنحة الدراسية - جامعة محمد السادس لعلوم الصحة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+    
+    body {
+      font-family: 'Tajawal', sans-serif;
+      padding-top: 70px; /* Space for fixed navbar */
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #1a4b8c 0%, #2a7fba 100%);
+    }
+    
+    .specialty-card {
+      transition: all 0.3s ease;
+      background: linear-gradient(to right, rgba(248, 165, 27, 0.1) 0%, rgba(248, 165, 27, 0.05) 100%);
+    }
+    
+    .specialty-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(248, 165, 27, 0.2);
+    }
+    
+    .document-item {
+      transition: all 0.3s ease;
+    }
+    
+    .document-item:hover {
+      transform: translateX(-5px);
+    }
+    
+    .floating-btn {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    .section-divider {
+      position: relative;
+      height: 80px;
+      overflow: hidden;
+    }
+    
+    .section-divider::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 100%;
+      background: linear-gradient(135deg, #1a4b8c 0%, #2a7fba 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 50%, 0 100%);
+    }
+    
+    .timeline {
+      position: relative;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 50%;
+      transform: translateX(50%);
+      width: 4px;
+      background: linear-gradient(to bottom, #f8a51b, #1a4b8c);
+    }
+    
+    .timeline-item {
+      position: relative;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      right: -12px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f8a51b;
+      border: 4px solid #1a4b8c;
+    }
+
+    /* Navbar styles */
+    .navbar {
+      background: linear-gradient(135deg, #1a4b8c 0%, #2a7fba 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .navbar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
+
+    .navbar-brand img {
+      height: 40px;
+      margin-left: 10px;
+    }
+
+    .navbar-menu {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .navbar-item {
+      margin-right: 1.5rem;
+    }
+
+    .navbar-link {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+
+    .navbar-link:hover {
+      color: white;
+    }
+
+    .navbar-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background-color: #f8a51b;
+      transition: width 0.3s ease;
+    }
+
+    .navbar-link:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    .navbar-link.active {
+      color: white;
+    }
+
+    .navbar-link.active::after {
+      width: 100%;
+      background-color: #f8a51b;
+    }
+
+    .navbar-buttons {
+      display: flex;
+      align-items: center;
+      margin-right: 1rem;
+    }
+
+    .navbar-button {
+      background-color: #f8a51b;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1.25rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-right: 0.75rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .navbar-button:hover {
+      background-color: #e69517;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-button i {
+      margin-left: 8px;
+    }
+
+    .mobile-menu-button {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 992px) {
+      .navbar-menu {
+        display: none;
+      }
+
+      .mobile-menu-button {
+        display: block;
+      }
+
+      .navbar-links {
+        flex-direction: column;
+        width: 100%;
+        padding: 1rem;
+      }
+
+      .navbar-item {
+        margin: 0.5rem 0;
+      }
+
+      .navbar-buttons {
+        flex-direction: column;
+        width: 100%;
+        padding: 0 1rem 1rem;
+      }
+
+      .navbar-button {
+        width: 100%;
+        margin: 0.5rem 0;
+        text-align: center;
+      }
+
+      .navbar-menu.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background: linear-gradient(135deg, #1a4b8c 0%, #2a7fba 100%);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+    }
+      .navbar {
+        transition: transform 0.3s ease-in-out;
+        }
+
+        .navbar.scrolled-down {
+        transform: translateY(-100%);
+        }
+
+        .navbar.scrolled-up {
+        transform: translateY(0);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+        <a href="#" class="navbar-brand">
+        <img src="/static/logo.png" alt="University Logo" class="h-10">
+        <div class="flex flex-col items-end ml-3">
+            <span class="text-lg font-bold leading-tight">           المنح الدراسية&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</span>
+            <span class="text-xs mt-1">مجلس جمة الداخلة وادي الذهب</span>
+        </div>
+        
+        </a>
+
+
+      <button class="mobile-menu-button" id="mobileMenuButton">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="navbar-menu" id="navbarMenu">
+
+        <div class="navbar-buttons">
+          <a href="{% url 'applications:application_form' %}" class="navbar-button">
+            <i class="fas fa-user-graduate"></i>
+            تقديم طلب المنحة 
+          </a>
+          <a href="{% url 'applications:check_result' %}" class="navbar-button">
+            <i class="fas fa-search"></i>
+            تتبع الطلب
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Floating Contact Button -->
+  <div class="fixed bottom-6 left-6 z-50">
+    <button id="contactBtn" class="floating-btn bg-[#f8a51b] text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center hover:bg-[#e69517] transition-all">
+      <i class="fas fa-headset text-xl"></i>
+    </button>
+    <div id="contactOptions" class="hidden absolute bottom-16 left-0 bg-white p-4 rounded-lg shadow-lg w-64">
+      <h4 class="font-bold text-[#1a4b8c] mb-2">تواصل معنا</h4>
+      <a href="tel:+212528888888" class="flex items-center py-2 text-gray-700 hover:text-[#1a4b8c]">
+        <i class="fas fa-phone-alt ml-2 text-[#f8a51b]"></i>
+        <span>+212 528 888 888</span>
+      </a>
+      <a href="mailto:contact@um6sd.ma" class="flex items-center py-2 text-gray-700 hover:text-[#1a4b8c]">
+        <i class="fas fa-envelope ml-2 text-[#f8a51b]"></i>
+        <span>contact@um6sd.ma</span>
+      </a>
+      <a href="#" class="flex items-center py-2 text-gray-700 hover:text-[#1a4b8c]">
+        <i class="fas fa-map-marker-alt ml-2 text-[#f8a51b]"></i>
+        <span>الداخلة، المغرب</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="gradient-bg text-white pt-24 pb-32 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-[#f8a51b] rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+      <div class="absolute bottom-0 left-0 w-64 h-64 bg-[#2a7fba] rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+    </div>
+    
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="flex flex-col items-center text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">معلومات حول المنحة الدراسية</h1>
+        <p class="text-xl md:text-2xl mb-8 max-w-2xl">برنامج المنح الدراسية بجامعة محمد السادس لعلوم الصحة بالداخلة</p>
+        
+        <div class="flex flex-wrap justify-center gap-4 mt-6">
+          <div class="bg-white/20 backdrop-blur-sm rounded-lg px-6 py-3 flex items-center">
+            <i class="fas fa-calendar-alt ml-2"></i>
+            <span>آخر أجل: 15 سبتمبر {{this_year}}</span>
+          </div>
+          <div class="bg-white/20 backdrop-blur-sm rounded-lg px-6 py-3 flex items-center">
+            <i class="fas fa-users ml-2"></i>
+            <span>30 مقعد متاح</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="absolute bottom-0 left-0 right-0 h-16 bg-white clip-path-polygon-[0_0,100%_0,100%_100%,0_90%]"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 md:px-6 py-12">
+    <!-- Conditions Section -->
+    <section class="bg-white rounded-xl shadow-lg overflow-hidden mb-16">
+      <div class="bg-gradient-to-r from-[#1a4b8c] to-[#2a7fba] p-6 text-white">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-bold flex items-center">
+            <i class="fas fa-file-contract ml-3"></i>
+            شروط الاستفادة من المنحة
+          </h2>
+          <span class="bg-[#f8a51b] px-3 py-1 rounded-full text-sm font-medium">إلزامي</span>
+        </div>
+      </div>
+      
+      <div class="p-6 md:p-8">
+        <div class="mb-8">
+          <div class="flex items-start mb-6">
+            <div class="bg-[#f8a51b] text-white p-3 rounded-full mr-4">
+              <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-[#1a4b8c] mb-2">يرجى قراءة الشروط بعناية</h3>
+              <p class="text-gray-600">تطبق هذه الشروط على جميع المترشحين الراغبين في الاستفادة من المنحة الدراسية</p>
+            </div>
+          </div>
+          
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="document-item bg-gray-50 border-r-4 border-[#1a4b8c] p-5 rounded-lg flex items-start">
+              <div class="bg-[#1a4b8c] text-white p-2 rounded-full mr-4">
+                <i class="fas fa-check"></i>
+              </div>
+              <p>أن يكون المترشح(ة) حاصلاً على شهادة البكالوريا برسم السنة الدراسية الحالية أو السابقة</p>
+            </div>
+            
+            <div class="document-item bg-gray-50 border-r-4 border-[#1a4b8c] p-5 rounded-lg flex items-start">
+              <div class="bg-[#1a4b8c] text-white p-2 rounded-full mr-4">
+                <i class="fas fa-check"></i>
+              </div>
+              <p>أن يكون المترشح(ة) من أبناء جهة الداخلة - وادي الذهب أو مقيماً بها لمدة لا تقل عن 5 سنوات</p>
+            </div>
+            
+            <div class="document-item bg-gray-50 border-r-4 border-[#1a4b8c] p-5 rounded-lg flex items-start">
+              <div class="bg-[#1a4b8c] text-white p-2 rounded-full mr-4">
+                <i class="fas fa-check"></i>
+              </div>
+              <p>أن يكون المترشح(ة) قد اجتاز بنجاح مباراة الولوج لإحدى التخصصات المتاحة</p>
+            </div>
+            
+            <div class="document-item bg-gray-50 border-r-4 border-[#1a4b8c] p-5 rounded-lg flex items-start">
+              <div class="bg-[#1a4b8c] text-white p-2 rounded-full mr-4">
+                <i class="fas fa-check"></i>
+              </div>
+              <p>التعهد بالعمل لمدة 8 سنوات على الأقل بالمراكز الصحية بالجهة بعد التخرج</p>
+            </div>
+            
+            <div class="document-item bg-gray-50 border-r-4 border-[#1a4b8c] p-5 rounded-lg flex items-start">
+              <div class="bg-[#1a4b8c] text-white p-2 rounded-full mr-4">
+                <i class="fas fa-check"></i>
+              </div>
+              <p>الالتزام بالضوابط الأكاديمية والإدارية للجامعة</p>
+            </div>
+            
+            <div class="document-item bg-gray-50 border-r-4 border-[#1a4b8c] p-5 rounded-lg flex items-start">
+              <div class="bg-[#1a4b8c] text-white p-2 rounded-full mr-4">
+                <i class="fas fa-check"></i>
+              </div>
+              <p>تقديم جميع الوثائق المطلوبة في الآجال المحددة</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Specialties Section -->
+    <section class="bg-white rounded-xl shadow-lg overflow-hidden mb-16">
+      <div class="bg-gradient-to-r from-[#1a4b8c] to-[#2a7fba] p-6 text-white">
+        <h2 class="text-2xl font-bold flex items-center">
+          <i class="fas fa-graduation-cap ml-3"></i>
+          التخصصات المتاحة
+        </h2>
+      </div>
+      
+      <div class="p-6 md:p-8">
+        <div class="mb-8 text-center">
+          <h3 class="text-xl font-bold text-[#2a7fba] mb-4">يمكن للمترشحين الاختيار من بين التخصصات التالية</h3>
+          <p class="text-gray-600 max-w-2xl mx-auto">تقدم الجامعة مجموعة متنوعة من التخصصات في مجال علوم الصحة التي تلبي احتياجات سوق العمل المحلي والدولي</p>
+        </div>
+        
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="specialty-card p-6 rounded-xl border border-gray-200">
+            <div class="flex items-start">
+              <div class="bg-[#f8a51b] text-white p-3 rounded-lg mr-4">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-[#1a4b8c] mb-2">الطب العام</h4>
+                <p class="text-gray-600 text-sm"> تكوين في الطب العام والممارسة الطبية الشاملة مع التركيز على الرعاية الأولية</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="specialty-card p-6 rounded-xl border border-gray-200">
+            <div class="flex items-start">
+              <div class="bg-[#f8a51b] text-white p-3 rounded-lg mr-4">
+                <i class="fas fa-flask"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-[#1a4b8c] mb-2">الأقسام التحضيرية المدمجة</h4>
+                <p class="text-gray-600 text-sm">أقسام تحضيرية متخصصة للوصول إلى المهن العليا الطبية والتخصصات المتقدمة</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="specialty-card p-6 rounded-xl border border-gray-200">
+            <div class="flex items-start">
+              <div class="bg-[#f8a51b] text-white p-3 rounded-lg mr-4">
+                <i class="fas fa-microscope"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-[#1a4b8c] mb-2">الهندسة الطبية الحيوية</h4>
+                <p class="text-gray-600 text-sm">هندسة وصيانة الأجهزة والتقنيات الطبية المتقدمة في المؤسسات الصحية</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="specialty-card p-6 rounded-xl border border-gray-200">
+            <div class="flex items-start">
+              <div class="bg-[#f8a51b] text-white p-3 rounded-lg mr-4">
+                <i class="fas fa-laptop-medical"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-[#1a4b8c] mb-2">الحوسبة القرارية في الصحة الرقمية</h4>
+                <p class="text-gray-600 text-sm"> تخصص حديث في تكنولوجيا المعلومات الصحية والذكاء الاصطناعي الطبي</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="specialty-card p-6 rounded-xl border border-gray-200">
+            <div class="flex items-start">
+              <div class="bg-[#f8a51b] text-white p-3 rounded-lg mr-4">
+                <i class="fas fa-procedures"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-[#1a4b8c] mb-2">ممرض في غرفة العمليات</h4>
+                <p class="text-gray-600 text-sm">تخصص في إدارة وتشغيل غرف العمليات الجراحية والمساعدة في العمليات</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="specialty-card p-6 rounded-xl border border-gray-200">
+            <div class="flex items-start">
+              <div class="bg-[#f8a51b] text-white p-3 rounded-lg mr-4">
+                <i class="fas fa-syringe"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-[#1a4b8c] mb-2">ممرض في التخدير والإنعاش</h4>
+                <p class="text-gray-600 text-sm"> تخصص في التخدير والعناية المركزة وإنعاش المرضى </p>
+              </div>  
+            </div>
+          </div>
+          
+          <div class="specialty-card p-6 rounded-xl border border-gray-200">
+            <div class="flex items-start">
+              <div class="bg-[#f8a51b] text-white p-3 rounded-lg mr-4">
+                <i class="fas fa-user-nurse"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-[#1a4b8c] mb-2">  ممرض متعدد التخصصات</h4>
+                <p class="text-gray-600 text-sm"> تكوين شامل في التمريض يغطي مختلف التخصصات الطبية والرعاية الصحية</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="specialty-card p-6 rounded-xl border border-gray-200">
+            <div class="flex items-start">
+              <div class="bg-[#f8a51b] text-white p-3 rounded-lg mr-4">
+                <i class="fas fa-dumbbell"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg text-[#1a4b8c] mb-2">  الترويض الطبي</h4>
+                <p class="text-gray-600 text-sm"> العلاج الطبيعي وإعادة التأهيل للمرضى والمصابين  </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+    </section>
+    
+    <!-- Documents Section -->
+    <section class="bg-white rounded-xl shadow-lg overflow-hidden mb-16">
+      <div class="bg-gradient-to-r from-[#1a4b8c] to-[#2a7fba] p-6 text-white">
+        <h2 class="text-2xl font-bold flex items-center">
+          <i class="fas fa-file-alt ml-3"></i>
+          الوثائق المطلوبة
+        </h2>
+      </div>
+      
+      <div class="p-6 md:p-8">
+        <div class="mb-8 text-center">
+          <h3 class="text-xl font-bold text-[#2a7fba] mb-4">قائمة الوثائق التي يجب إرفاقها مع طلب المنحة</h3>
+          <p class="text-gray-600 max-w-2xl mx-auto">يرجى التأكد من توفر جميع الوثائق المطلوبة قبل تعبئة الاستمارة</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="document-item bg-gray-50 border-r-4 border-[#f8a51b] p-5 rounded-lg flex items-start">
+            <div class="bg-[#f8a51b] text-white p-2 rounded-full mr-4">
+              <i class="fas fa-file"></i>
+            </div>
+            <p>طلب خطي موجه إلى رئيس الجامعة</p>
+          </div>
+          
+          <div class="document-item bg-gray-50 border-r-4 border-[#f8a51b] p-5 rounded-lg flex items-start">
+            <div class="bg-[#f8a51b] text-white p-2 rounded-full mr-4">
+              <i class="fas fa-certificate"></i>
+            </div>
+            <p>نسخة من شهادة البكالوريا</p>
+          </div>
+          
+          <div class="document-item bg-gray-50 border-r-4 border-[#f8a51b] p-5 rounded-lg flex items-start">
+            <div class="bg-[#f8a51b] text-white p-2 rounded-full mr-4">
+              <i class="fas fa-list-ol"></i>
+            </div>
+            <p>نسخة من كشف نقط البكالوريا</p>
+          </div>
+          
+          <div class="document-item bg-gray-50 border-r-4 border-[#f8a51b] p-5 rounded-lg flex items-start">
+            <div class="bg-[#f8a51b] text-white p-2 rounded-full mr-4">
+              <i class="fas fa-university"></i>
+            </div>
+            <p>شهادة القبول بالجامعة</p>
+          </div>
+          
+          <div class="document-item bg-gray-50 border-r-4 border-[#f8a51b] p-5 rounded-lg flex items-start">
+            <div class="bg-[#f8a51b] text-white p-2 rounded-full mr-4">
+              <i class="fas fa-id-card"></i>
+            </div>
+            <p>نسخة من البطاقة الوطنية</p>
+          </div>
+          
+          <div class="document-item bg-gray-50 border-r-4 border-[#f8a51b] p-5 rounded-lg flex items-start">
+            <div class="bg-[#f8a51b] text-white p-2 rounded-full mr-4">
+              <i class="fas fa-user-shield"></i>
+            </div>
+            <p>نسخة من بطاقة الولي </p>
+          </div>
+          
+          
+          
+          
+        </div>
+      </div>
+    </section>
+    
+    <!-- Timeline Section -->
+    <section class="bg-white rounded-xl shadow-lg overflow-hidden mb-16">
+      <div class="bg-gradient-to-r from-[#1a4b8c] to-[#2a7fba] p-6 text-white">
+        <h2 class="text-2xl font-bold flex items-center">
+          <i class="fas fa-calendar-check ml-3"></i>
+          المراحل الزمنية
+        </h2>
+      </div>
+      
+      <div class="p-6 md:p-8">
+        <div class="timeline max-w-3xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="timeline-item pr-8 md:pr-0 md:pl-8">
+              <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-3">
+
+                  <div class="bg-[#1a4b8c] text-white p-2 rounded-full mr-3">
+                    <i class="fas fa-calendar-day"></i>
+                  </div>
+                  
+                  <h4 class="font-bold text-lg text-[#1a4b8c]">مرحلة التقديم</h4>
+                </div>
+                <p class="text-gray-600">من 1 يوليو إلى 15 سبتمبر {{this_year}}</p>
+                <p class="text-sm text-gray-500 mt-2">تقديم طلبات المنحة مع جميع الوثائق المطلوبة</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item pl-8 md:pl-0 md:pr-8 md:col-start-2 md:row-start-2">
+              <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-3">
+                  <div class="bg-[#1a4b8c] text-white p-2 rounded-full mr-3">
+                    <i class="fas fa-search"></i>
+                  </div>
+                  <h4 class="font-bold text-lg text-[#1a4b8c]">مرحلة الفرز</h4>
+                </div>
+                <p class="text-gray-600">من 16 سبتمبر إلى 30 سبتمبر {{this_year}}</p>
+                <p class="text-sm text-gray-500 mt-2">فحص الطلبات واختيار المرشحين المؤهلين</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item pr-8 md:pr-0 md:pl-8 md:col-start-1 md:row-start-3">
+              <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-3">
+                  <div class="bg-[#1a4b8c] text-white p-2 rounded-full mr-3">
+                    <i class="fas fa-comments"></i>
+                  </div>
+                  <h4 class="font-bold text-lg text-[#1a4b8c]">المقابلات</h4>
+                </div>
+                <p class="text-gray-600">من 1 أكتوبر إلى 15 أكتوبر {{this_year}}</p>
+                <p class="text-sm text-gray-500 mt-2">إجراء المقابلات مع المرشحين المؤهلين</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item pl-8 md:pl-0 md:pr-8 md:col-start-2 md:row-start-4">
+              <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                <div class="flex items-center mb-3">
+                  <div class="bg-[#1a4b8c] text-white p-2 rounded-full mr-3">
+                    <i class="fas fa-trophy"></i>
+                  </div>
+                  <h4 class="font-bold text-lg text-[#1a4b8c]">إعلان النتائج</h4>
+                </div>
+                <p class="text-gray-600">20 أكتوبر {{this_year}}</p>
+                <p class="text-sm text-gray-500 mt-2">إعلان أسماء المستفيدين من المنحة على موقع الجامعة</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="bg-white rounded-xl shadow-lg overflow-hidden mb-16">
+      <div class="bg-gradient-to-r from-[#1a4b8c] to-[#2a7fba] p-6 text-white">
+        <h2 class="text-2xl font-bold flex items-center">
+          <i class="fas fa-question-circle ml-3"></i>
+          الأسئلة الشائعة
+        </h2>
+      </div>
+      
+      <div class="p-6 md:p-8">
+        <div class="space-y-4">
+          <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="faq-question flex items-center justify-between w-full p-5 text-right font-medium text-[#1a4b8c] hover:bg-gray-50 transition-all">
+              <span>هل يمكن التقدم بطلب المنحة قبل الحصول على شهادة البكالوريا؟</span>
+              <i class="fas fa-chevron-down text-[#f8a51b] ml-3 transition-transform"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-5 text-gray-600">
+              نعم، يمكن التقدم بطلب المنحة قبل الحصول على النتائج النهائية للبكالوريا، ولكن يجب تقديم شهادة النجاح فور صدور النتائج.
+            </div>
+          </div>
+          
+          <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="faq-question flex items-center justify-between w-full p-5 text-right font-medium text-[#1a4b8c] hover:bg-gray-50 transition-all">
+              <span>ما هي مدة الالتزام بالعمل بعد التخرج؟</span>
+              <i class="fas fa-chevron-down text-[#f8a51b] ml-3 transition-transform"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-5 text-gray-600">
+              مدة الالتزام هي 8 سنوات من العمل في المراكز الصحية التابعة لجهة الداخلة - وادي الذهب بعد التخرج.
+            </div>
+          </div>
+          
+          <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="faq-question flex items-center justify-between w-full p-5 text-right font-medium text-[#1a4b8c] hover:bg-gray-50 transition-all">
+              <span>هل تغطي المنحة جميع المصاريف الدراسية؟</span>
+              <i class="fas fa-chevron-down text-[#f8a51b] ml-3 transition-transform"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-5 text-gray-600">
+              نعم، تغطي المنحة كامل المصاريف الدراسية بالإضافة إلى منحة شهرية لتغطية المصاريف الشخصية.
+            </div>
+          </div>
+          
+          <div class="border border-gray-200 rounded-lg overflow-hidden">
+            <button class="faq-question flex items-center justify-between w-full p-5 text-right font-medium text-[#1a4b8c] hover:bg-gray-50 transition-all">
+              <span>ما هي آلية اختيار المستفيدين من المنحة؟</span>
+              <i class="fas fa-chevron-down text-[#f8a51b] ml-3 transition-transform"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-5 text-gray-600">
+              يتم الاختيار بناءً على معايير متعددة تشمل المعدل الدراسي، نتائج المقابلة الشخصية، والحاجة الاجتماعية.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <div class="text-center mt-16 mb-8">
+      <h3 class="text-2xl font-bold text-[#1a4b8c] mb-6">هل أنت مستعد لتقديم طلب المنحة؟</h3>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="{% url 'applications:application_form' %}" class="bg-[#1a4b8c] hover:bg-[#2a7fba] text-white font-bold py-3 px-8 rounded-full flex items-center transition-all shadow-lg hover:shadow-xl">
+          <i class="fas fa-paper-plane ml-2"></i>
+          تقديم طلب المنحة
+        </a>
+        <a href="{% url 'applications:home' %}" class="bg-white border-2 border-[#1a4b8c] text-[#1a4b8c] hover:bg-gray-50 font-bold py-3 px-8 rounded-full flex items-center transition-all shadow-lg hover:shadow-xl">
+          <i class="fas fa-arrow-left ml-2"></i>
+          العودة إلى الصفحة الرئيسية
+        </a>
+        <a href="#" class="bg-[#f8a51b] hover:bg-[#e69517] text-white font-bold py-3 px-8 rounded-full flex items-center transition-all shadow-lg hover:shadow-xl">
+          <i class="fas fa-download ml-2"></i>
+          تحميل شروط المنحة
+        </a>
+      </div>
+    </div>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="gradient-bg text-white pt-12 pb-8">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h4 class="text-xl font-bold mb-4">جامعة محمد السادس لعلوم الصحة</h4>
+          <p class="text-white/80">الداخلة، المغرب</p>
+          <p class="text-white/80 mt-2">ص.ب: 12345</p>
+        </div>
+        
+        <div>
+          <h4 class="text-xl font-bold mb-4">روابط سريعة</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-white/80 hover:text-white transition">الصفحة الرئيسية</a></li>
+            <li><a href="#" class="text-white/80 hover:text-white transition">الجامعة</a></li>
+            <li><a href="#" class="text-white/80 hover:text-white transition">البرامج الدراسية</a></li>
+            <li><a href="#" class="text-white/80 hover:text-white transition">المنح الدراسية</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-xl font-bold mb-4">تواصل معنا</h4>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <i class="fas fa-phone-alt ml-2 text-[#f8a51b]"></i>
+              <span class="text-white/80">+212 528 888 888</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope ml-2 text-[#f8a51b]"></i>
+              <span class="text-white/80">contact@um6sd.ma</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-map-marker-alt ml-2 text-[#f8a51b]"></i>
+              <span class="text-white/80">الداخلة، المغرب</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-xl font-bold mb-4">تابعنا</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="bg-white/10 hover:bg-white/20 p-3 rounded-full transition">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="bg-white/10 hover:bg-white/20 p-3 rounded-full transition">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="bg-white/10 hover:bg-white/20 p-3 rounded-full transition">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="bg-white/10 hover:bg-white/20 p-3 rounded-full transition">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/20 pt-6 text-center text-white/60">
+        <p>© {{this_year}} جامعة محمد السادس لعلوم الصحة بالداخلة. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="fixed bottom-6 right-6 bg-[#f8a51b] text-white w-12 h-12 rounded-full shadow-xl flex items-center justify-center hover:bg-[#e69517] transition-all hidden">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    // Back to Top Button
+    const backToTopBtn = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTopBtn.classList.remove('hidden');
+      } else {
+        backToTopBtn.classList.add('hidden');
+      }
+    });
+    
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    // FAQ Accordion
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+      question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+        const icon = question.querySelector('i');
+        
+        if (answer.classList.contains('hidden')) {
+          answer.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+        } else {
+          answer.classList.add('hidden');
+          icon.style.transform = 'rotate(0deg)';
+        }
+      });
+    });
+    
+    // Contact Button
+    const contactBtn = document.getElementById('contactBtn');
+    const contactOptions = document.getElementById('contactOptions');
+    
+    contactBtn.addEventListener('click', () => {
+      contactOptions.classList.toggle('hidden');
+    });
+    
+    // Close contact options when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!contactBtn.contains(e.target) && !contactOptions.contains(e.target)) {
+        contactOptions.classList.add('hidden');
+      }
+    });
+    
+    // Mobile Menu Toggle
+    const mobileMenuButton = document.getElementById('mobileMenuButton');
+    const navbarMenu = document.getElementById('navbarMenu');
+    
+    mobileMenuButton.addEventListener('click', () => {
+      navbarMenu.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.navbar-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navbarMenu.classList.remove('active');
+      });
+    });
+    
+    // Animate elements when scrolling
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.specialty-card, .document-item, .timeline-item');
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (elementPosition < windowHeight - 100) {
+          element.style.opacity = '1';
+          element.style.transform = 'translateY(0)';
+        }
+      });
+    };
+    
+    // Set initial state for animation
+    document.querySelectorAll('.specialty-card, .document-item, .timeline-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'all 0.5s ease';
+    });
+    
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+      let lastScroll = 0;
+  const navbar = document.querySelector('.navbar');
+  
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    
+    if (currentScroll <= 0) {
+      navbar.classList.remove('scrolled-down');
+      navbar.classList.remove('scrolled-up');
+      return;
+    }
+    
+    if (currentScroll > lastScroll && !navbar.classList.contains('scrolled-down')) {
+      // Scroll down
+      navbar.classList.remove('scrolled-up');
+      navbar.classList.add('scrolled-down');
+    } else if (currentScroll < lastScroll && navbar.classList.contains('scrolled-down')) {
+      // Scroll up
+      navbar.classList.remove('scrolled-down');
+      navbar.classList.add('scrolled-up');
+    }
+    
+    lastScroll = currentScroll;
+  });
+  </script>
+</body>
+</html>

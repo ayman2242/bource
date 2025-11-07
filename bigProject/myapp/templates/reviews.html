@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج التقديم - جامعة محمد السادس للعلوم والصحة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .university-logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .form-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .university-name {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .progress-container {
+            margin-top: 30px;
+        }
+
+        .progress-text {
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .progress-step {
+            width: 40px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            background: #fff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .step-title i {
+            color: #3498db;
+            font-size: 1.8rem;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #34495e;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h3 i {
+            color: #3498db;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-group label i {
+            color: #3498db;
+            width: 16px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .specialization-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .specialization-card {
+            border: 2px solid #e0e6ed;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .specialization-card:hover {
+            border-color: #3498db;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .specialization-card input[type="radio"] {
+            display: none;
+        }
+
+        .specialization-card input[type="radio"]:checked + .card-content {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .card-content {
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .icon-container {
+            font-size: 2rem;
+            color: #3498db;
+        }
+
+        .specialization-card input[type="radio"]:checked + .card-content .icon-container {
+            color: white;
+        }
+
+        .radio-indicator {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #bdc3c7;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .specialization-card input[type="radio"]:checked + .card-content .radio-indicator {
+            border-color: white;
+            background: white;
+        }
+
+        .specialization-card input[type="radio"]:checked + .card-content .radio-indicator::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: #3498db;
+            border-radius: 50%;
+        }
+
+        .specialization-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .specialization-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+
+        .file-upload {
+            position: relative;
+            border: 2px dashed #bdc3c7;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .file-upload:hover {
+            border-color: #3498db;
+            background: #ecf0f1;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-content i {
+            font-size: 2rem;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-content span {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .file-upload-content small {
+            color: #7f8c8d;
+        }
+
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e6ed;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #3498db;
+            border: 2px solid #3498db;
+        }
+
+        .btn-outline:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        .note {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .note i {
+            font-size: 1.5rem;
+            margin-top: 2px;
+        }
+
+        .errorlist {
+            background: #e74c3c;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 8px;
+            list-style: none;
+        }
+
+        .errorlist li {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .specialization-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-navigation {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+    <body>
+        <div class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <div class="university-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h1>نموذج التقديم</h1>
+                    <p class="university-name">جامعة محمد السادس للعلوم والصحة</p>
+                    <div class="progress-container">
+                        <div class="progress-text">
+                            {% if step == 0 %}البيانات الشخصية{% endif %}
+                            {% if step == 1 %}بيانات الطالب{% endif %}
+                            {% if step == 2 %}التخصص المطلوب{% endif %}
+                            {% if step == 3 %}الوثائق المطلوبة{% endif %}
+                            {{ step|add:1 }} من 4 ({{ progress }}%)
+                        </div>
+                        <div class="progress-steps">
+                            <div class="progress-step {% if step >= 0 %}active{% endif %}"></div>
+                            <div class="progress-step {% if step >= 1 %}active{% endif %}"></div>
+                            <div class="progress-step {% if step >= 2 %}active{% endif %}"></div>
+                            <div class="progress-step {% if step >= 3 %}active{% endif %}"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-content">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+
+                        {% if step == 0 %}
+                        <!-- Step 1: Personal Information -->
+                        <h2 class="step-title">
+                            <i class="fas fa-user"></i>
+                            البيانات الشخصية
+                        </h2>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-id-card"></i> المعلومات الشخصية</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="{{ form.first_name.id_for_label }}">
+                                        <i class="fas fa-user"></i>
+                                        الاسم الأول *
+                                    </label>
+                                    {{ form.first_name }}
+                                    {{ form.first_name.errors }}
+                                </div>
+                                <div class="form-group">
+                                    <label for="{{ form.second_name.id_for_label }}">
+                                        <i class="fas fa-user"></i>
+                                        الاسم الثاني *
+                                    </label>
+                                    {{ form.second_name }}
+                                    {{ form.second_name.errors }}
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="{{ form.cart_nationale.id_for_label }}">
+                                        <i class="fas fa-id-badge"></i>
+                                        رقم البطاقة الوطنية *
+                                    </label>
+                                    {{ form.cart_nationale }}
+                                    {{ form.cart_nationale.errors }}
+                                </div>
+                                <div class="form-group">
+                                    <label for="{{ form.email.id_for_label }}">
+                                        <i class="fas fa-envelope"></i>
+                                        البريد الإلكتروني *
+                                    </label>
+                                    {{ form.email }}
+                                    {{ form.email.errors }}
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="{{ form.number_phone.id_for_label }}">
+                                        <i class="fas fa-phone"></i>
+                                        رقم الهاتف *
+                                    </label>
+                                    {{ form.number_phone }}
+                                    {{ form.number_phone.errors }}
+                                </div>
+                                <div class="form-group">
+                                    <label for="{{ form.adresse.id_for_label }}">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        العنوان *
+                                    </label>
+                                    {{ form.adresse }}
+                                    {{ form.adresse.errors }}
+                                </div>
+                            </div>
+                        </div>
+
+                        {% elif step == 1 %}
+                        <!-- Step 2: Student Information -->
+                        <h2 class="step-title">
+                            <i class="fas fa-graduation-cap"></i>
+                            بيانات الطالب
+                        </h2>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-school"></i> معلومات البكالوريا</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="{{ form.chaaeba.id_for_label }}">
+                                        <i class="fas fa-book"></i>
+                                        شعبة البكالوريا *
+                                    </label>
+                                    {{ form.chaaeba }}
+                                    {{ form.chaaeba.errors }}
+                                </div>
+                                <div class="form-group">
+                                    <label for="{{ form.maslak.id_for_label }}">
+                                        <i class="fas fa-route"></i>
+                                        المسلك *
+                                    </label>
+                                    {{ form.maslak }}
+                                    {{ form.maslak.errors }}
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="{{ form.sana.id_for_label }}">
+                                        <i class="fas fa-calendar"></i>
+                                        سنة الحصول على البكالوريا *
+                                    </label>
+                                    {{ form.sana }}
+                                    {{ form.sana.errors }}
+                                </div>
+                                <div class="form-group">
+                                    <label for="{{ form.dowra.id_for_label }}">
+                                        <i class="fas fa-repeat"></i>
+                                        الدورة *
+                                    </label>
+                                    {{ form.dowra }}
+                                    {{ form.dowra.errors }}
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="{{ form.national_exam_score.id_for_label }}">
+                                        <i class="fas fa-star"></i>
+                                        نقطة الامتحان الوطني *
+                                    </label>
+                                    {{ form.national_exam_score }}
+                                    {{ form.national_exam_score.errors }}
+                                </div>
+                                <div class="form-group">
+                                    <label for="{{ form.regional_exam_score.id_for_label }}">
+                                        <i class="fas fa-star-half-alt"></i>
+                                        نقطة الامتحان الجهوي *
+                                    </label>
+                                    {{ form.regional_exam_score }}
+                                    {{ form.regional_exam_score.errors }}
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="{{ form.institution.id_for_label }}">
+                                        <i class="fas fa-building"></i>
+                                        المؤسسة *
+                                    </label>
+                                    {{ form.institution }}
+                                    {{ form.institution.errors }}
+                                </div>
+                                <div class="form-group">
+                                    <label for="{{ form.region.id_for_label }}">
+                                        <i class="fas fa-map"></i>
+                                        الجهة *
+                                    </label>
+                                    {{ form.region }}
+                                    {{ form.region.errors }}
+                                </div>
+                            </div>
+                        </div>
+
+                        {% elif step == 2 %}
+                        <!-- Step 3: Desired Specialty -->
+                        <h2 class="step-title">
+                            <i class="fas fa-stethoscope"></i>
+                            التخصص المطلوب
+                        </h2>
+                        <div class="note">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>تنبيه:</strong> يسمح باختيار تخصص واحد فقط. يرجى اختيار التخصص الذي يناسب ميولك وقدراتك.
+                            </div>
+                        </div>
+
+                        <div class="specialization-grid">
+                            <label class="specialization-card">
+                                <input type="radio" name="specialty" value="الطب العام" {% if form.specialty.value == 'الطب العام' %}checked{% endif %}>
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <div class="icon-container">
+                                            <i class="fas fa-user-md"></i>
+                                        </div>
+                                        <div class="radio-indicator"></div>
+                                    </div>
+                                    <h4 class="specialization-title">الطب العام</h4>
+                                    <p class="specialization-desc">تكوين في الطب العام والممارسة الطبية الشاملة مع التركيز على الرعاية الأولية</p>
+                                </div>
+                            </label>
+                            
+                            <label class="specialization-card">
+                                <input type="radio" name="specialty" value="الأقسام التحضيرية المدمجة" {% if form.specialty.value == 'الأقسام التحضيرية المدمجة' %}checked{% endif %}>
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <div class="icon-container">
+                                            <i class="fas fa-hospital"></i>
+                                        </div>
+                                        <div class="radio-indicator"></div>
+                                    </div>
+                                    <h4 class="specialization-title">الأقسام التحضيرية المدمجة</h4>
+                                    <p class="specialization-desc">أقسام تحضيرية متخصصة للوصول إلى المهن العليا الطبية والتخصصات المتقدمة</p>
+                                </div>
+                            </label>
+                            
+                            <label class="specialization-card">
+                                <input type="radio" name="specialty" value="الهندسة الطبية الحيوية" {% if form.specialty.value == 'الهندسة الطبية الحيوية' %}checked{% endif %}>
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <div class="icon-container">
+                                            <i class="fas fa-cogs"></i>
+                                        </div>
+                                        <div class="radio-indicator"></div>
+                                    </div>
+                                    <h4 class="specialization-title">الهندسة الطبية الحيوية</h4>
+                                    <p class="specialization-desc">هندسة وصيانة الأجهزة والتقنيات الطبية المتقدمة في المؤسسات الصحية</p>
+                                </div>
+                            </label>
+                            
+                            <label class="specialization-card">
+                                <input type="radio" name="specialty" value="الحوسبة القرارية في الصحة الرقمية" {% if form.specialty.value == 'الحوسبة القرارية في الصحة الرقمية' %}checked{% endif %}>
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <div class="icon-container">
+                                            <i class="fas fa-laptop-medical"></i>
+                                        </div>
+                                        <div class="radio-indicator"></div>
+                                    </div>
+                                    <h4 class="specialization-title">الحوسبة القرارية في الصحة الرقمية</h4>
+                                    <p class="specialization-desc">تخصص حديث في تكنولوجيا المعلومات الصحية والذكاء الاصطناعي الطبي</p>
+                                </div>
+                            </label>
+                            
+                            <label class="specialization-card">
+                                <input type="radio" name="specialty" value="ممرض في غرفة العمليات" {% if form.specialty.value == 'ممرض في غرفة العمليات' %}checked{% endif %}>
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <div class="icon-container">
+                                            <i class="fas fa-procedures"></i>
+                                        </div>
+                                        <div class="radio-indicator"></div>
+                                    </div>
+                                    <h4 class="specialization-title">ممرض في غرفة العمليات</h4>
+                                    <p class="specialization-desc">تخصص في إدارة وتشغيل غرف العمليات الجراحية والمساعدة في العمليات</p>
+                                </div>
+                            </label>
+                            
+                            <label class="specialization-card">
+                                <input type="radio" name="specialty" value="ممرض في التخدير والإنعاش" {% if form.specialty.value == 'ممرض في التخدير والإنعاش' %}checked{% endif %}>
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <div class="icon-container">
+                                            <i class="fas fa-heartbeat"></i>
+                                        </div>
+                                        <div class="radio-indicator"></div>
+                                    </div>
+                                    <h4 class="specialization-title">ممرض في التخدير والإنعاش</h4>
+                                    <p class="specialization-desc">تخصص في التخدير والعناية المركزة وإنعاش المرضى</p>
+                                </div>
+                            </label>
+                            
+                            <label class="specialization-card">
+                                <input type="radio" name="specialty" value="ممرض متعدد التخصصات" {% if form.specialty.value == 'ممرض متعدد التخصصات' %}checked{% endif %}>
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <div class="icon-container">
+                                            <i class="fas fa-user-nurse"></i>
+                                        </div>
+                                        <div class="radio-indicator"></div>
+                                    </div>
+                                    <h4 class="specialization-title">ممرض متعدد التخصصات</h4>
+                                    <p class="specialization-desc">تكوين شامل في التمريض يغطي مختلف التخصصات الطبية والرعاية الصحية</p>
+                                </div>
+                            </label>
+                            
+                            <label class="specialization-card">
+                                <input type="radio" name="specialty" value="الترويض الطبي" {% if form.specialty.value == 'الترويض الطبي' %}checked{% endif %}>
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <div class="icon-container">
+                                            <i class="fas fa-dumbbell"></i>
+                                        </div>
+                                        <div class="radio-indicator"></div>
+                                    </div>
+                                    <h4 class="specialization-title">الترويض الطبي</h4>
+                                    <p class="specialization-desc">العلاج الطبيعي وإعادة التأهيل للمرضى والمصابين</p>
+                                </div>
+                            </label>
+                        </div>
+                        {{ form.specialty.errors }}
+
+                        {% elif step == 3 %}
+                        <!-- Step 4: Documents -->
+                        <h2 class="step-title">
+                            <i class="fas fa-file-upload"></i>
+                            الوثائق المطلوبة
+                        </h2>
+                        <div class="note">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <strong>تنبيه مهم:</strong> كل من لم يقم بإرفاق كافة الوثائق المطلوبة أو لم يقم بتعبئة البيانات بالشكل الصحيح يعتبر ترشيحه غير مقبول ولا ينظر فيه من طرف اللجنة.
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="form-row">
+                                {% if form.request_letter %}
+                                <div class="form-group">
+                                    <label for="{{ form.request_letter.id_for_label }}">
+                                        <i class="fas fa-file-alt"></i>
+                                        طلب خطي
+                                    </label>
+                                    <div class="file-upload">
+                                        {{ form.request_letter }}
+                                        <div class="file-upload-content">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <span>اضغط لاختيار الملف أو اسحبه هنا</span>
+                                            <small>PDF (حد أقصى 5MB)</small>
+                                        </div>
+                                    </div>
+                                    {{ form.request_letter.errors }}
+                                </div>
+                                {% endif %}
+
+                                {% if form.baccalaureate_copy %}
+                                <div class="form-group">
+                                    <label for="{{ form.baccalaureate_copy.id_for_label }}">
+                                        <i class="fas fa-certificate"></i>
+                                        نسخة من شهادة البكالوريا
+                                    </label>
+                                    <div class="file-upload">
+                                        {{ form.baccalaureate_copy }}
+                                        <div class="file-upload-content">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <span>اضغط لاختيار الملف أو اسحبه هنا</span>
+                                            <small>PDF (حد أقصى 5MB)</small>
+                                        </div>
+                                    </div>
+                                    {{ form.baccalaureate_copy.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-row">
+                                {% if form.bac_grades_copy %}
+                                <div class="form-group">
+                                    <label for="{{ form.bac_grades_copy.id_for_label }}">
+                                        <i class="fas fa-file-alt"></i>
+                                        نسخة من كشف نقط البكالوريا
+                                    </label>
+                                    <div class="file-upload">
+                                        {{ form.bac_grades_copy }}
+                                        <div class="file-upload-content">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <span>اضغط لاختيار الملف أو اسحبه هنا</span>
+                                            <small>PDF (حد أقصى 5MB)</small>
+                                        </div>
+                                    </div>
+                                    {{ form.bac_grades_copy.errors }}
+                                </div>
+                                {% endif %}
+
+                                {% if form.acceptance_certificate %}
+                                <div class="form-group">
+                                    <label for="{{ form.acceptance_certificate.id_for_label }}">
+                                        <i class="fas fa-award"></i>
+                                        شهادة القبول
+                                    </label>
+                                    <div class="file-upload">
+                                        {{ form.acceptance_certificate }}
+                                        <div class="file-upload-content">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <span>اضغط لاختيار الملف أو اسحبه هنا</span>
+                                            <small>PDF (حد أقصى 5MB)</small>
+                                        </div>
+                                    </div>
+                                    {{ form.acceptance_certificate.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-row">
+                                {% if form.national_card_copy %}
+                                <div class="form-group">
+                                    <label for="{{ form.national_card_copy.id_for_label }}">
+                                        <i class="fas fa-id-card"></i>
+                                        نسخة من البطاقة الوطنية
+                                    </label>
+                                    <div class="file-upload">
+                                        {{ form.national_card_copy }}
+                                        <div class="file-upload-content">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <span>اضغط لاختيار الملف أو اسحبه هنا</span>
+                                            <small>PDF (حد أقصى 5MB)</small>
+                                        </div>
+                                    </div>
+                                    {{ form.national_card_copy.errors }}
+                                </div>
+                                {% endif %}
+
+                                {% if form.guardian_card_copy %}
+                                <div class="form-group">
+                                    <label for="{{ form.guardian_card_copy.id_for_label }}">
+                                        <i class="fas fa-users"></i>
+                                        نسخة من بطاقة الولي
+                                    </label>
+                                    <div class="file-upload">
+                                        {{ form.guardian_card_copy }}
+                                        <div class="file-upload-content">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <span>اضغط لاختيار الملف أو اسحبه هنا</span>
+                                            <small>PDF (حد أقصى 5MB)</small>
+                                        </div>
+                                    </div>
+                                    {{ form.guardian_card_copy.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="form-navigation">
+                            {% if step > 0 %}
+                            <a href="?step={{ step|add:-1 }}" class="btn btn-outline">
+                                <i class="fas fa-arrow-right"></i> السابق
+                            </a>
+                            {% else %}
+                            <div></div>
+                            {% endif %}
+
+                            {% if step < 3 %}
+                            <button type="submit" class="btn btn-primary">
+                                التالي <i class="fas fa-arrow-left"></i>
+                            </button>
+                            {% else %}
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> إرسال الطلب
+                            </button>
+                            {% endif %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    <script>
+        // Add form control class to all form inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                if (!input.classList.contains('form-control')) {
+                    input.classList.add('form-control');
+                }
+            });
+
+            // File upload styling
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs.forEach(input => {
+                input.addEventListener('change', function(e) {
+                    const fileName = e.target.files[0]?.name;
+                    const uploadContent = e.target.parentElement.querySelector('.file-upload-content');
+                    if (fileName && uploadContent) {
+                        uploadContent.innerHTML = `
+                            <i class="fas fa-check-circle" style="color: #27ae60;"></i>
+                            <span style="color: #27ae60;">${fileName}</span>
+                            
+                        `;
+                    }
+                });
+            });
+        });
+    document.addEventListener("DOMContentLoaded", function () {
+    const chaaebaSelect = document.getElementById("id_chaaeba");
+    const maslakSelect = document.getElementById("id_maslak");
+
+    const maslakOptions = {
+        "علوم رياضية": ["مسلك العلوم الرياضية أ", "مسلك العلوم الرياضية ب"],
+        "علوم تجريبية": ["مسلك العلوم الفيزيائية", "مسلك علوم الحياة والأرض", "مسلك العلوم الزراعية"],
+        "علوم اقتصادية": ["مسلك العلوم الاقتصادية", "مسلك تقنيات المحاسبة"],
+        "آداب وعلوم إنسانية": ["مسلك الآداب", "مسلك العلوم الإنسانية"],
+        "فنون تطبيقية": ["مسلك الفنون التطبيقية"],
+        "علوم وتقنيات كهربائية": ["مسلك العلوم والتقنيات الكهربائية"],
+        "علوم وتقنيات ميكانيكية": ["مسلك العلوم والتقنيات الميكانيكية"],
+    };
+
+    function updateMaslakOptions() {
+        const selectedChaaeba = chaaebaSelect.value;
+        maslakSelect.innerHTML = "";
+
+        if (selectedChaaeba in maslakOptions) {
+            maslakOptions[selectedChaaeba].forEach(function (maslak) {
+                const option = document.createElement("option");
+                option.value = maslak;
+                option.text = maslak;
+                maslakSelect.appendChild(option);
+            });
+        }
+    }
+
+    chaaebaSelect.addEventListener("change", updateMaslakOptions);
+    updateMaslakOptions(); // Run on page load
+});
+</script>
+</body>
+</html>

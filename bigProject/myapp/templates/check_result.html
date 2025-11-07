@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتيجة التحقق - جامعة محمد السادس للعلوم والصحة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            background: linear-gradient(135deg, 
+                {% if status == 'approved' %}
+                    #27ae60 0%, #2ecc71 100%
+                {% elif status == 'rejected' %}
+                    #e74c3c 0%, #c0392b 100%
+                {% else %}
+                    #f39c12 0%, #e67e22 100%
+                {% endif %});
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .result-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .result-content {
+            padding: 40px;
+        }
+
+        .university-info {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .university-logo {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .university-name {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .university-subtitle {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        .student-details {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .detail-text {
+            flex: 1;
+        }
+
+        .detail-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .detail-desc {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .status-card {
+            background: linear-gradient(135deg, 
+                {% if status == 'approved' %}
+                    rgba(39, 174, 96, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%
+                {% elif status == 'rejected' %}
+                    rgba(231, 76, 60, 0.1) 0%, rgba(192, 57, 43, 0.1) 100%
+                {% else %}
+                    rgba(243, 156, 18, 0.1) 0%, rgba(230, 126, 34, 0.1) 100%
+                {% endif %});
+            border: 2px solid 
+                {% if status == 'approved' %}
+                    #2ecc71
+                {% elif status == 'rejected' %}
+                    #e74c3c
+                {% else %}
+                    #f39c12
+                {% endif %};
+            color: 
+                {% if status == 'approved' %}
+                    #27ae60
+                {% elif status == 'rejected' %}
+                    #e74c3c
+                {% else %}
+                    #f39c12
+                {% endif %};
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .contact-info {
+            text-align: center;
+            padding: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .contact-info h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .result-content {
+                padding: 20px;
+            }
+
+            .contact-details {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container result-page">
+    <div class="result-container">
+        <div class="result-header">
+            <div class="result-icon">
+                {% if status == 'approved' %}
+                    <i class="fas fa-check-circle approved"></i>
+                {% elif status == 'rejected' %}
+                    <i class="fas fa-times-circle rejected"></i>
+                {% elif status == "pending" %}
+                    <i class="fas fa-hourglass-half pending"></i>
+                {% else %}
+                    <i class="fas fa-times-circle rejected"></i>
+                {% endif %}
+            </div>
+            <h1 class="result-title">
+                {% if status == 'approved' %}
+                    تم القبول
+                {% elif status == 'rejected' %}
+                    تم الرفض
+                {% elif status == "pending" %}
+                    في الانتظار
+                {%else%}
+                 لم يتم العثور    
+                {% endif %}
+            </h1>
+            <p class="university-name">جامعة محمد السادس للعلوم والصحة</p>
+        </div>
+
+        <div class="result-content">
+            <div class="university-info">
+                <div class="university-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="university-name">جامعة محمد السادس للعلوم والصحة</div>
+                <div class="university-subtitle">Université Mohammed VI des Sciences de la Santé</div>
+            </div>
+
+            {% if found %}
+            <div class="student-details">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="detail-text">
+                        <div class="detail-title">الاسم الكامل</div>
+                        <div class="detail-desc">{{ student.first_name }} {{ student.second_name }}</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="detail-text">
+                        <div class="detail-title">رقم البطاقة الوطنية</div>
+                        <div class="detail-desc">{{ student.cart_nationale }}</div>
+                    </div>
+                </div>
+
+                {% if student.student_info %}
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="detail-text">
+                        <div class="detail-title">التخصص المطلوب</div>
+                        <div class="detail-desc">{{ student.student_info.maslak }}</div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="status-card {% if status == 'approved' %}approved{% elif status == 'rejected' %}rejected{% else %}pending{% endif %}">
+                {% if status == 'approved' %}
+                    <i class="fas fa-check-circle"></i> تم قبول طلبك بنجاح في الجامعة
+                {% elif status == 'rejected' %}
+                    <i class="fas fa-times-circle"></i> نأسف لإعلامك أن طلبك قد تم رفضه
+                {% else %}
+                    <i class="fas fa-hourglass-half"></i> طلبك قيد المراجعة من قبل اللجنة المختصة
+                {% endif %}
+            </div>
+            {% else %}
+            <div class="status-card not-found">
+                <i class="fas fa-search"></i> لم يتم العثور على أي طالب بهذا الكود أو رقم البطاقة
+            </div>
+            {% endif %}
+
+            <div class="action-buttons">
+                <a href="{% url 'applications:check_status' %}" class="btn btn-primary">
+                    <i class="fas fa-arrow-left"></i> الرجوع
+                </a>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to detail items
+            const detailItems = document.querySelectorAll('.detail-item');
+            detailItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(30px)';
+                    item.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateX(0)';
+                    }, 100);
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
